@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AppWork · Nhắc việc</title>
+    <style>
+        :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; }
+        * { box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+        body {
+            display: flex; flex-direction: column; color: #f5f0df; border: 1px solid rgb(255 211 0 / 13%);
+            border-radius: 18px; background:
+            radial-gradient(circle at 90% 5%, rgb(255 211 0 / 20%), transparent 32%), #11100d;
+        }
+        header {
+            display: flex; min-height: 54px; align-items: center; justify-content: space-between; padding: 0 17px;
+            border-bottom: 1px solid rgb(255 255 255 / 9%); -webkit-app-region: drag;
+        }
+        .live { color: #ffd300; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        header button { -webkit-app-region: no-drag; }
+        .close {
+            width: 29px; height: 29px; color: #c2d5d0; border: 1px solid rgb(255 255 255 / 10%);
+            border-radius: 8px; background: rgb(255 255 255 / 5%); font-size: 17px; cursor: pointer;
+        }
+        main { flex: 1; overflow: auto; padding: 24px 25px 15px; }
+        .bell {
+            display: grid; width: 43px; height: 43px; place-items: center; color: #17140a;
+            border-radius: 14px; background: #ffd300; font-size: 21px;
+        }
+        h1 { margin: 17px 0 8px; color: #fff; font-size: 23px; line-height: 1.2; letter-spacing: -.04em; }
+        #content { margin: 0; color: #c9c0a9; font-size: 11px; line-height: 1.6; white-space: pre-wrap; }
+        time { display: block; margin-top: 12px; color: #ffd300; font-size: 9px; font-weight: 800; }
+        label { display: grid; gap: 6px; margin-top: 18px; color: #aaa18b; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+        textarea {
+            width: 100%; min-height: 66px; padding: 10px; resize: none; color: #eef7f4;
+            border: 1px solid rgb(255 255 255 / 12%); border-radius: 10px; outline: 0;
+            background: rgb(255 255 255 / 6%); font: inherit; font-size: 10px; line-height: 1.5;
+        }
+        textarea:focus { border-color: #ffd300; }
+        footer { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px; padding: 15px 17px 18px; }
+        footer button {
+            min-height: 39px; padding: 0 8px; color: #c5d7d3; border: 1px solid rgb(255 255 255 / 11%);
+            border-radius: 9px; background: rgb(255 255 255 / 5%); font-size: 8px; font-weight: 800; cursor: pointer;
+        }
+        footer button:hover { background: rgb(255 255 255 / 10%); }
+        footer .complete { color: #17140a; border-color: #ffd300; background: #ffd300; }
+    </style>
+</head>
+<body>
+    <header><span class="live">● AppWork đang nhắc bạn</span><button class="close" id="dismiss" title="Bỏ qua">×</button></header>
+    <main>
+        <span class="bell">◷</span>
+        <h1 id="title"></h1>
+        <p id="content"></p>
+        <time id="reminder"></time>
+        <label>Ghi kết quả trước khi hoàn thành
+            <textarea id="result" placeholder="Đã xử lý như thế nào?"></textarea>
+        </label>
+    </main>
+    <footer>
+        <button id="open">Mở ghi chú</button>
+        <button id="snooze">Nhắc lại 10 phút</button>
+        <button class="complete" id="complete">✓ Đã hoàn thành</button>
+    </footer>
+    <script>
+        window.appworkSticky.onNote((note) => {
+            document.getElementById('title').textContent = note.title;
+            document.getElementById('content').textContent = note.content || '';
+            document.getElementById('reminder').textContent = note.remind_at_label ? `Đã đến giờ: ${note.remind_at_label}` : 'Đã đến giờ';
+            document.getElementById('result').value = note.result || '';
+        });
+        document.getElementById('dismiss').addEventListener('click', () => window.appworkSticky.action({ action: 'dismiss' }));
+        document.getElementById('snooze').addEventListener('click', () => window.appworkSticky.action({ action: 'snooze', minutes: 10 }));
+        document.getElementById('complete').addEventListener('click', () => window.appworkSticky.action({
+            action: 'complete',
+            result: document.getElementById('result').value,
+        }));
+        document.getElementById('open').addEventListener('click', () => window.appworkSticky.openApp());
+    </script>
+</body>
+</html>

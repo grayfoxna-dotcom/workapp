@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AppWork · Kết nối máy chủ</title>
+    <style>
+        :root { color-scheme: light; font-family: "Segoe UI", sans-serif; }
+        * { box-sizing: border-box; }
+        body {
+            display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 32px;
+            color: #242117; background:
+            radial-gradient(circle at 78% 10%, #fff0a8, transparent 34%), #f4f2ea;
+        }
+        main {
+            width: min(500px, 100%); padding: 38px; border: 1px solid #e6e0d2; border-radius: 22px;
+            background: #fff; box-shadow: 0 24px 60px rgb(54 42 0 / 10%);
+        }
+        .brand { margin-bottom: 30px; }
+        .brand img { display: block; width: min(280px, 78%); height: auto; }
+        .status {
+            display: grid; width: 48px; height: 48px; place-items: center; color: #af6a2c;
+            border-radius: 50%; background: #fff3e6; font-size: 23px;
+        }
+        h1 { margin: 18px 0 8px; font-size: 27px; letter-spacing: -.04em; }
+        p { margin: 0; color: #777063; font-size: 12px; line-height: 1.65; }
+        label { display: grid; gap: 7px; margin-top: 26px; color: #5e584b; font-size: 10px; font-weight: 700; }
+        input {
+            width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid #ddd6c4;
+            border-radius: 10px; outline: 0; background: #fafcfa; font: inherit; font-size: 11px;
+        }
+        input:focus { border-color: #d6a900; box-shadow: 0 0 0 3px rgb(255 211 0 / 13%); }
+        .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        button {
+            min-height: 44px; border: 1px solid #d8e0dc; border-radius: 10px; color: #45605d;
+            background: #fff; font-size: 10px; font-weight: 800; cursor: pointer;
+        }
+        button.primary { color: #17140a; border-color: #ffd300; background: #ffd300; }
+        #message { min-height: 18px; margin-top: 12px; color: #b44d44; font-size: 9px; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="brand"><img src="../Images/kbtech-logo.png" alt="KBTECH"></div>
+        <span class="status">↻</span>
+        <h1>Chưa kết nối được máy chủ</h1>
+        <p>Hãy chắc chắn Laragon và dịch vụ real-time đang chạy. Nếu máy chủ ở địa chỉ khác, cập nhật bên dưới.</p>
+        <label>Địa chỉ AppWork
+            <input id="server-url" type="url" placeholder="http://127.0.0.1:8000">
+        </label>
+        <div class="actions">
+            <button id="save">Lưu địa chỉ</button>
+            <button class="primary" id="retry">Kết nối lại</button>
+        </div>
+        <div id="message" role="status"></div>
+    </main>
+    <script>
+        const input = document.getElementById('server-url');
+        const message = document.getElementById('message');
+        window.appworkDesktop.getConfig().then(({ serverUrl }) => input.value = serverUrl);
+
+        document.getElementById('save').addEventListener('click', async () => {
+            try {
+                const { serverUrl } = await window.appworkDesktop.setServerUrl(input.value);
+                input.value = serverUrl;
+                message.style.color = '#39765e';
+                message.textContent = 'Đã lưu địa chỉ máy chủ.';
+            } catch (error) {
+                message.style.color = '#b44d44';
+                message.textContent = error.message || 'Địa chỉ không hợp lệ.';
+            }
+        });
+
+        document.getElementById('retry').addEventListener('click', async () => {
+            message.style.color = '#71817e';
+            message.textContent = 'Đang kết nối…';
+            await window.appworkDesktop.retry();
+        });
+    </script>
+</body>
+</html>

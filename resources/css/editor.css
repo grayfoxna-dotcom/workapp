@@ -1,0 +1,119 @@
+.content-editor .tox.tox-tinymce {
+    border: 1px solid #d9d2c3;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgb(55 43 5 / 6%);
+}
+
+.content-editor .tox .tox-editor-header {
+    border-bottom: 1px solid #dcd5c6;
+    background: #faf9f5;
+    box-shadow: none;
+}
+
+.content-editor .tox .tox-menubar {
+    padding: 3px 7px;
+    border-bottom: 1px solid #ebe6da;
+    background: #fff;
+}
+
+.content-editor .tox .tox-mbtn {
+    color: #504a3f;
+    border-radius: 5px;
+}
+
+.content-editor .tox .tox-mbtn:hover:not(:disabled),
+.content-editor .tox .tox-mbtn--active {
+    color: #1d190f;
+    background: #fff3b7;
+}
+
+.content-editor .tox .tox-toolbar,
+.content-editor .tox .tox-toolbar__overflow,
+.content-editor .tox .tox-toolbar__primary {
+    background: #f7f5ee;
+}
+
+.content-editor .tox .tox-toolbar__group {
+    padding: 0 5px;
+    border-color: #e5dfd1;
+}
+
+.content-editor .tox .tox-tbtn {
+    color: #514b40;
+    border-radius: 5px;
+}
+
+.content-editor .tox .tox-tbtn:hover {
+    color: #1b170d;
+    background: #fff2ae;
+}
+
+.content-editor .tox .tox-tbtn--enabled,
+.content-editor .tox .tox-tbtn--enabled:hover {
+    color: #171308;
+    background: #ffd300;
+}
+
+.content-editor .tox .tox-tbtn svg {
+    fill: currentColor;
+}
+
+.content-editor .tox .tox-edit-area::before {
+    border-color: #d1a300;
+}
+
+.content-editor .tox .tox-statusbar {
+    color: #817a6d;
+    border-top: 1px solid #e4ded1;
+    background: #faf9f5;
+}
+
+.content-editor .tox .tox-statusbar__wordcount {
+    color: #715a10;
+    font-weight: 700;
+}
+
+.content-editor .tox .tox-statusbar__branding,
+.content-editor .tox .tox-promotion {
+    display: none;
+}
+
+.tox.tox-tinymce-aux {
+    z-index: 2000;
+}
+
+.tox .tox-dialog-wrap__backdrop {
+    background: rgb(16 14 8 / 52%);
+}
+
+.tox .tox-dialog {
+    border-radius: 13px;
+    box-shadow: 0 24px 70px rgb(18 14 2 / 24%);
+}
+
+.tox .tox-button {
+    border-color: #d4aa00;
+    background: #ffd300;
+    color: #171308;
+}
+
+.tox .tox-button:hover:not(:disabled) {
+    border-color: #b89200;
+    background: #e9bd00;
+}
+
+.tox .tox-button--secondary {
+    border-color: #ddd7c9;
+    background: #fff;
+    color: #514b40;
+}
+
+@media (max-width: 760px) {
+    .content-editor .tox.tox-tinymce {
+        min-height: 520px;
+    }
+
+    .content-editor .tox .tox-menubar {
+        overflow-x: auto;
+    }
+}

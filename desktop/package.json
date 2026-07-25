@@ -1,0 +1,60 @@
+{
+    "name": "appwork-desktop",
+    "version": "1.3.0",
+    "description": "Ứng dụng AppWork cho Windows",
+    "main": "main.cjs",
+    "author": "AppWork",
+    "license": "UNLICENSED",
+    "private": true,
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder --win nsis",
+        "build:portable": "electron-builder --win portable"
+    },
+    "build": {
+        "appId": "vn.appwork.desktop",
+        "productName": "AppWork",
+        "asar": true,
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "main.cjs",
+            "preload.cjs",
+            "sticky-preload.cjs",
+            "offline.html",
+            "sticky.html",
+            "reminder.html"
+        ],
+        "extraResources": [
+            {
+                "from": "../public/Images",
+                "to": "Images"
+            }
+        ],
+        "win": {
+            "icon": "../public/Images/kbtech-icon.ico",
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "artifactName": "AppWork-Setup-${version}.${ext}"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "AppWork",
+            "deleteAppDataOnUninstall": false
+        }
+    },
+    "devDependencies": {
+        "electron": "^43.2.0",
+        "electron-builder": "^26.15.3"
+    }
+}
